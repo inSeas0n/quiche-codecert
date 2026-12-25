@@ -268,7 +268,7 @@ def test_ux_budgets_lf_hygiene_and_zero_path_or_slug_leaks() -> None:
     # Harbor seeds strictly disjoint from BugInjection files and have ghsa_id=null
     seeds = json.loads((REPO / "artifacts/codecert_bench_seeds.json").read_text(encoding="utf-8"))
     for s in seeds["seeds"]:
-        assert s["ghsa_id"] is None
+        assert s["ghsa_id"] is None and isinstance(s.get("description"), str) and bool(s["description"].strip())
 
     # Scan tracked/owned text files for CRLF, host path leaks, and disallowed -codecert slugs
     skip = {".git", ".lake", "third_party", "target", "__pycache__", ".pytest_cache", ".ruff_cache", ".venv"}

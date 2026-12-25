@@ -82,31 +82,31 @@ def main() -> int:
     seeds = [
         {
             "seed_id": "seed-r1-quiche-flowcontrol-window",
-            "ghsa_id": None,
+            "ghsa_id": None, "pillar": "quic_transport_flow_control",
             "target_files": ["quiche/src/flowcontrol.rs"],
             "symbols": ["FlowControl::add_consumed", "FlowControl::should_update_max_data"],
-            "pillar": "quic_transport_flow_control",
+            "description": "Verify QUIC FlowControl::add_consumed and should_update_max_data window bounds.",
         },
         {
             "seed_id": "seed-r2-quiche-stream-recv-buf",
-            "ghsa_id": None,
+            "ghsa_id": None, "pillar": "quic_stream_reassembly",
             "target_files": ["quiche/src/stream/recv_buf.rs"],
             "symbols": ["RecvBuf::write", "RecvBuf::emit"],
-            "pillar": "quic_stream_reassembly",
+            "description": "Verify QUIC stream RecvBuf::write and emit reassembly monotonicity and offset caps.",
         },
         {
             "seed_id": "seed-r3-quiche-packet-header-parse",
-            "ghsa_id": None,
+            "ghsa_id": None, "pillar": "quic_packet_parsing",
             "target_files": ["quiche/src/packet.rs"],
             "symbols": ["Header::from_slice", "PktNumManager::should_skip_pn"],
-            "pillar": "quic_packet_parsing",
+            "description": "Verify QUIC Header::from_slice bounds and PktNumManager::should_skip_pn invariants.",
         },
         {
             "seed_id": "seed-r4-quiche-h3-frame-parse",
-            "ghsa_id": None,
+            "ghsa_id": None, "pillar": "http3_frame_codec",
             "target_files": ["quiche/src/h3/frame.rs"],
             "symbols": ["Frame::from_bytes", "Frame::to_bytes"],
-            "pillar": "http3_frame_codec",
+            "description": "Verify HTTP/3 Frame::from_bytes and to_bytes round-trip length and varint bounds.",
         },
     ]
     quiche_dir = repo / "third_party/quiche"
@@ -118,7 +118,7 @@ def main() -> int:
                 assert (quiche_dir / str(tf)).exists(), f"missing seed target file {tf}"
 
     seeds_doc = {
-        "schema_version": "quiche-harbor-seeds-v1.3",
+        "schema_version": "codecert-bench-seeds-v1.3",
         "repo": "quiche-codecert",
         "upstream_tag": spec["upstream_tag"],
         "upstream_commit": spec["upstream_commit"],
