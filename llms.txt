@@ -1,6 +1,7 @@
 # QuicheCodeCert — Pure-Init Lean 4.37.0 & Rust+C-FFI Verification of cloudflare/quiche (0.30.2)
 > Real-code formal verification and 8/8 BugInjection campaign targeting cloudflare/quiche tag 0.30.2 (39247d722b59b470723cc4dad51ed2bad9f63d46, BSD-2-Clause), consuming verbatim ConstellationCore v1.5.0 (5 pillars: Protocol, ByteSec, CertComb, MemLayout, WireJson; 21 refs).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent personal research; not affiliated with Cloudflare, Inc., IETF, Google LLC, or Alphabet Inc.
+> DOI: 10.5281/zenodo.25638771 (Concept 10.5281/zenodo.25638770)
 
 ## Verified Metrics (0 B GPU)
 - Lean 4.37.0 (`lake_dir = "lean"`): 41 positive modules (40 project + 1 vendored `ConstellationCoreSingle.lean` v1.5.0, 99/99 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)

@@ -4,6 +4,14 @@ type: software
 title: "QuicheCodeCert: Pure-Init Lean 4.37.0 & Rust+C-FFI Real-Code Formal Verification Suite for cloudflare/quiche (0.30.2)"
 version: "1.0.0"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25638771"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25638771"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25638770"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - "MIT"
   - "CC0-1.0"
