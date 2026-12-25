@@ -60,14 +60,14 @@ def main() -> int:
     cmake_build = build_dir / "_cmake"
     cmake_args = [
         "cmake",
-        "-S",
-        str(src_dir),
+        "-S", str(src_dir),
         "-B",
         str(cmake_build),
         "-G",
         "Ninja",
         "-DBUILD_TESTING=OFF",
         "-DOPENSSL_NO_ASM=ON",
+        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
         "-DCMAKE_BUILD_TYPE=Release",
     ]
     if os.name == "nt":
