@@ -116,8 +116,8 @@ def _build_cargo_env(repo_dir: Path, case_id: str, shared_target: Path | None) -
     if bssl_dir.exists():
         env["QUICHE_CODECERT_BSSL_DIR"] = str(bssl_dir)
         link_flags = f"-L native={bssl_dir} -l static=ssl -l static=crypto"
-        if os.name == "nt":
-            link_flags += " -l advapi32 -C link-arg=/IGNORE:4099"
+        extra_link = " -l advapi32 -C link-arg=/IGNORE:4099" if os.name == "nt" else " -l dylib=stdc++"
+        link_flags += extra_link
         env["RUSTFLAGS"] = link_flags
 
     if shared_target is not None:

@@ -61,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           export QUICHE_CODECERT_BSSL_DIR="$PWD/third_party/boringssl_build"
-          export RUSTFLAGS="-L native=$QUICHE_CODECERT_BSSL_DIR -l static=ssl -l static=crypto"
+          export RUSTFLAGS="-L native=$QUICHE_CODECERT_BSSL_DIR -l static=ssl -l static=crypto -l dylib=stdc++"
           cargo fetch --locked --manifest-path rust/Cargo.toml
           # Pre-warm Cargo cache for H1's isolated 2-member offline workspace (`rust/quiche_lib_test.lock`)
           H1_PREFETCH="$(mktemp -d)"

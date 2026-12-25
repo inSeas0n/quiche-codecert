@@ -154,8 +154,8 @@ pub fn check_gcongestion_recovery_skip_pn(
         println!("cargo:rustc-link-search=native={}", bssl_dir.display());
         println!("cargo:rustc-link-lib=static=ssl");
         println!("cargo:rustc-link-lib=static=crypto");
-        if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
-            println!("cargo:rustc-link-lib=advapi32");
-        }
+        let target_os = env::var("CARGO_CFG_TARGET_OS");
+        if target_os.as_deref() == Ok("windows") { println!("cargo:rustc-link-lib=advapi32"); }
+        else if target_os.as_deref() == Ok("linux") { println!("cargo:rustc-link-lib=stdc++"); }
     }
 }
