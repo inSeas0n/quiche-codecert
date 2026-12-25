@@ -1,0 +1,19 @@
+{
+  "case_id": "H1",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2025-7054",
+  "ghsa_id": "GHSA-m3hh-f9gh-74c2",
+  "upstream_fix_commit": "f33411d53fa380b1c93f94aa8308af15eebfdad3",
+  "upstream_target": "cloudflare/quiche@0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "target_files": [
+    "quiche/src/lib.rs",
+    "quiche/src/cid.rs"
+  ],
+  "patch": "patches/H1.diff",
+  "patch_sha256": "f27b0df212d4211a32d42ad145a6c3451fc4386f81d0a5e96e6778cde4e67329",
+  "lean_file": "lean/QuicheCodeCert/BugInjection/Historical/H1/Disproof.lean",
+  "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H1.buggy_not_safe",
+  "witness_token": "WITNESS_H1_RETIRE_CID_INFINITE_LOOP",
+  "description": "Revert RETIRE_CONNECTION_ID snapshot loop in quiche/src/lib.rs back to infinite while-let spin on self-retirement (CVE-2025-7054)."
+}

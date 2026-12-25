@@ -1,0 +1,12 @@
+--- a/quiche/src/ffi.rs
++++ b/quiche/src/ffi.rs
+@@ -1183,7 +1183,8 @@
+ pub extern "C" fn quiche_connection_id_iter_next(
+     iter: &mut ConnectionIdIter, out: &mut *const u8, out_len: &mut size_t,
+ ) -> bool {
+-    if let Some(conn_id) = iter.cids.get(iter.index) {
++    // REVERTED CVE-2026-11941: clone owned ConnectionId dropped at scope exit (UAF).
++    if let Some(conn_id) = iter.cids.get(iter.index).cloned() {
+         let id = conn_id.as_ref();
+         *out = id.as_ptr();
+         *out_len = id.len();

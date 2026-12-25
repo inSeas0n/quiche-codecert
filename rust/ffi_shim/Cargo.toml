@@ -1,0 +1,9 @@
+[package]
+name = "quiche-codecert-ffi-shim"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+quiche = { path = "../../third_party/quiche/quiche", default-features = false, features = ["ffi"] }
+libc = ">=0.2.76, <0.2.190"

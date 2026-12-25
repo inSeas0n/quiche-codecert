@@ -1,0 +1,18 @@
+{
+  "case_id": "H3",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-12708",
+  "ghsa_id": "GHSA-wcm9-jv39-r963",
+  "upstream_fix_commit": "15b0bc9875659b00f4d87b387f302f2103fa1f91",
+  "upstream_target": "cloudflare/quiche@0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "target_files": [
+    "tokio-quiche/src/http3/driver/datagram.rs"
+  ],
+  "patch": "patches/H3.diff",
+  "patch_sha256": "7cf176251830dbad7a13ddab0ce8c41df034f01f67db67cb4fd4ffd4cfeae8cf",
+  "lean_file": "lean/QuicheCodeCert/BugInjection/Historical/H3/Disproof.lean",
+  "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H3.buggy_not_safe",
+  "witness_token": "WITNESS_H3_H3_DGRAM_FLOW_MAP_UNBOUNDED",
+  "description": "Revert PENDING_DGRAM_CAPACITY eviction bound in tokio-quiche/src/http3/driver/datagram.rs (CVE-2026-12708)."
+}

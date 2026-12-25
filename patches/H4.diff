@@ -1,0 +1,16 @@
+--- a/quiche/src/h3/qpack/decoder.rs
++++ b/quiche/src/h3/qpack/decoder.rs
+@@ -91,12 +91,7 @@
+     ///
+     /// Must be called when a new field is ready to be parsed.
+     fn on_field_start(&mut self) -> Result<()> {
+-        // Each complete field has a 32-byte overhead, so subtract that first.
+-        self.remaining = self
+-            .remaining
+-            .checked_sub(32)
+-            .ok_or(Error::HeaderListTooLarge)?;
+-
++        // REVERTED CVE-2026-12523: omit 32-byte RFC 9114 per-field overhead.
+         Ok(())
+     }
+ 

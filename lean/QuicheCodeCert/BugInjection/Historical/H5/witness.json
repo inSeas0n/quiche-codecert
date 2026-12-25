@@ -1,0 +1,19 @@
+{
+  "case_id": "H5",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2025-4820",
+  "ghsa_id": "GHSA-2v9p-3p3h-w56j",
+  "upstream_fix_commit": "d796e1b9e62f2f7cc9180611d234e2dffa1db524",
+  "upstream_target": "cloudflare/quiche@0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "target_files": [
+    "quiche/src/recovery/congestion/recovery.rs",
+    "quiche/src/recovery/gcongestion/recovery.rs"
+  ],
+  "patch": "patches/H5.diff",
+  "patch_sha256": "125f17a4d4781c1bbef76abfd916c98a3ee0e7223a160224f6cac6fe08c295ef",
+  "lean_file": "lean/QuicheCodeCert/BugInjection/Historical/H5/Disproof.lean",
+  "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H5.buggy_not_safe",
+  "witness_token": "WITNESS_H5_OPTIMISTIC_ACK_CWND_INFLATION",
+  "description": "Revert skip_pn OptimisticAckDetected check in both LegacyRecovery and GRecovery (CVE-2025-4820)."
+}

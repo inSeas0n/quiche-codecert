@@ -1,0 +1,17 @@
+# QuicheCodeCert — Pure-Init Lean 4.37.0 & Rust+C-FFI Verification of cloudflare/quiche (0.30.2)
+> Real-code formal verification and 8/8 BugInjection campaign targeting cloudflare/quiche tag 0.30.2 (39247d722b59b470723cc4dad51ed2bad9f63d46, BSD-2-Clause), consuming verbatim ConstellationCore v1.5.0 (5 pillars: Protocol, ByteSec, CertComb, MemLayout, WireJson; 21 refs).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent personal research; not affiliated with Cloudflare, Inc., IETF, Google LLC, or Alphabet Inc.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 41 positive modules (40 project + 1 vendored `ConstellationCoreSingle.lean` v1.5.0, 99/99 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 98 project public theorems (90 `[]`, 8 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 254 canon = 352 public total
+- Palomar `lean/Challenge.lean`: 19 `example`s, 36 `#guard_msgs` pins (30 `[]`, 6 `[propext]`); 5/5 kernels `KERNEL_PARANOID` (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin)
+- Live Rust+C-FFI parity (`0.30.2`, BoringSSL `OPENSSL_NO_ASM`): 160/160 vectors (80 accept / 80 reject, `r = 1.0`, `PASS_EXACT_PARITY`, `CLEAR_PUBLIC_PATCHED_UPSTREAM`)
+- `BugInjection/` & TempDir CVE-reintro: 8/8 disproved (`0 sorry`) & 8/8 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`; H1 CVE-2025-7054, H2 CVE-2026-12707, H3 CVE-2026-12708, H4 CVE-2026-12523, H5 CVE-2025-4820, H6 CVE-2026-11941, M1, M2)
+- Anti-Goodhart Dual TCB (54 files): Tier-1 41 LOC (`0.9524% <= 5.00%` of 4,305 project LOC) + Tier-2 543 + Proofs 1,102 + Host 2,619 = 4,305; + 4,109 vendor excluded = 8,414 full (`0.4873%`); `beta_audit = 0.9148%` (`rust/ffi_shim/src/lib.rs` 108 LOC scoped C-FFI shim)
+- Controls & exports: 8/8 lowercase `lean/neg/neg_01..08.lean` fail (`rc = 1`); 12/12 `trust_audit` self-tests; 17 pinned upstream files; 8 HF rows + 4 disjoint Harbor seeds (`seed-r1..r4`)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/QuicheCodeCert/Spec/SecuritySpec.lean`: Palomar pins (19 examples, 36 pins) & 41-LOC Tier-1 spec (`H1`-`H6`, `M1`-`M2`)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Technical report & Anti-Goodhart Dual-TCB / scoped C-FFI audit
+- `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`, `SECURITY.md`: Deterministic verifier, Palomar v0.4 metadata & disclosure policy

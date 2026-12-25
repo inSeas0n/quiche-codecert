@@ -1,0 +1,57 @@
+{
+  "schema_version": "quiche-harbor-seeds-v1.3",
+  "repo": "quiche-codecert",
+  "upstream_tag": "0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "holdout_only": true,
+  "seeds": [
+    {
+      "seed_id": "seed-r1-quiche-flowcontrol-window",
+      "ghsa_id": null,
+      "target_files": [
+        "quiche/src/flowcontrol.rs"
+      ],
+      "symbols": [
+        "FlowControl::add_consumed",
+        "FlowControl::should_update_max_data"
+      ],
+      "pillar": "quic_transport_flow_control"
+    },
+    {
+      "seed_id": "seed-r2-quiche-stream-recv-buf",
+      "ghsa_id": null,
+      "target_files": [
+        "quiche/src/stream/recv_buf.rs"
+      ],
+      "symbols": [
+        "RecvBuf::write",
+        "RecvBuf::emit"
+      ],
+      "pillar": "quic_stream_reassembly"
+    },
+    {
+      "seed_id": "seed-r3-quiche-packet-header-parse",
+      "ghsa_id": null,
+      "target_files": [
+        "quiche/src/packet.rs"
+      ],
+      "symbols": [
+        "Header::from_slice",
+        "PktNumManager::should_skip_pn"
+      ],
+      "pillar": "quic_packet_parsing"
+    },
+    {
+      "seed_id": "seed-r4-quiche-h3-frame-parse",
+      "ghsa_id": null,
+      "target_files": [
+        "quiche/src/h3/frame.rs"
+      ],
+      "symbols": [
+        "Frame::from_bytes",
+        "Frame::to_bytes"
+      ],
+      "pillar": "http3_frame_codec"
+    }
+  ]
+}

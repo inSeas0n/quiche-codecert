@@ -1,0 +1,95 @@
+name: QuicheCodeCert Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  hygiene-lean-and-live-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Enforce 100% LF line endings and SHA256SUMS integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-files -z | xargs -0 grep -lU $'\r'; then
+            echo "ERROR: CRLF detected in tracked files"
+            exit 1
+          fi
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Install Lean 4.37.0 (elan) and build Pure-Init proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "ERROR: negative control $f unexpectedly passed"
+              exit 1
+            fi
+          done
+          ./.lake/build/bin/emit_golden_vectors --stdout | diff -u ../artifacts/golden_vectors.json -
+
+      - name: Clone read-only pinned cloudflare/quiche@0.30.2 & build BoringSSL (OPENSSL_NO_ASM)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update && sudo apt-get install -y cmake ninja-build
+          git clone --depth 1 --branch 0.30.2 https://github.com/cloudflare/quiche.git third_party/quiche
+          test "$(git -C third_party/quiche rev-parse HEAD)" = "39247d722b59b470723cc4dad51ed2bad9f63d46"
+          python3 scripts/build_boringssl.py --repo .
+
+      - name: Run 160-vector live Rust+C-FFI parity & 8/8 isolated TempDir CVE-reintro
+        shell: bash
+        run: |
+          set -euo pipefail
+          export QUICHE_CODECERT_BSSL_DIR="$PWD/third_party/boringssl_build"
+          export RUSTFLAGS="-L native=$QUICHE_CODECERT_BSSL_DIR -l static=ssl -l static=crypto"
+          cargo fetch --locked --manifest-path rust/Cargo.toml
+          # Pre-warm Cargo cache for H1's isolated 2-member offline workspace (`rust/quiche_lib_test.lock`)
+          H1_PREFETCH="$(mktemp -d)"
+          cp -r third_party/quiche/octets third_party/quiche/qlog third_party/quiche/quiche "$H1_PREFETCH/"
+          python3 - "$H1_PREFETCH" <<'PY'
+          import sys
+          from pathlib import Path
+          dst = Path(sys.argv[1])
+          raw = Path("third_party/quiche/Cargo.toml").read_text(encoding="utf-8").replace("\r\n", "\n")
+          old = 'members = [\n  "apps",\n  "buffer-pool",\n  "datagram-socket",\n  "h3i",\n  "netlog",\n  "octets",\n  "qlog",\n  "qlog-dancer",\n  "quiche",\n  "task-killswitch",\n  "tokio-quiche",\n]'
+          trimmed = "\n".join(
+              ln for ln in raw.replace(old, 'members = [\n  "octets",\n  "quiche",\n]').splitlines()
+              if not any(p in ln for p in ('path = "./datagram-socket"', 'path = "./h3i"', 'path = "./netlog"', 'path = "./task-killswitch"', 'path = "./tokio-quiche"'))
+          ) + "\n"
+          (dst / "Cargo.toml").write_text(trimmed, encoding="utf-8", newline="\n")
+          PY
+          cp rust/quiche_lib_test.lock "$H1_PREFETCH/Cargo.lock"
+          cargo fetch --locked --manifest-path "$H1_PREFETCH/quiche/Cargo.toml"
+          rm -rf "$H1_PREFETCH"
+          cargo test --offline --locked --manifest-path rust/Cargo.toml --test golden_vectors_parity
+          python3 scripts/run_cve_reintro.py --repo . --pretty
+
+      - name: Run trust_audit, ruff, and pytest suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --upgrade pip pytest ruff
+          ruff check --no-cache scripts/ tests/
+          python3 scripts/trust_audit.py boundary --repo . --self-test --pretty
+          python3 scripts/audit_live_quiche.py --repo . --pretty
+          pytest tests/ -v -p no:cacheprovider

@@ -1,0 +1,45 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "QuicheCodeCert: Pure-Init Lean 4.37.0 & Rust+C-FFI Real-Code Formal Verification Suite for cloudflare/quiche (0.30.2)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/quiche-codecert",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Rust",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + Cargo Rust (quiche@0.30.2 --no-default-features --features ffi + BoringSSL OPENSSL_NO_ASM) + Python 3",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "quiche",
+    "QUIC",
+    "HTTP/3",
+    "QPACK",
+    "Rust",
+    "C-FFI",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) real-code formal verification and Rust+C-FFI BugInjection suite for cloudflare/quiche tag 0.30.2 (commit 39247d722b59b470723cc4dad51ed2bad9f63d46) consuming ConstellationCore v1.5.0 (Protocol, ByteSec, CertComb, MemLayout, WireJson): 98 project-owned public theorems (90 zero-axiom, 8 [propext]) + 254 vendored canon = 352 total, 19 Challenge.lean examples / 36 axiom pins (5/5 Palomar kernels), 160/160 live parity vectors (80 accept + 80 reject, r = 1.0), 8/8 isolated TempDir CVE-reintro kills (H1-H6 CVEs + M1-M2 mutants), 8/8 lowercase neg/ rejections, and 0.9524% Tier-1 Dual-TCB (41 / 4,305 project LOC; 8,414 full-repo LOC, 0.4873%). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by Cloudflare, Inc., the IETF, Google LLC, or Alphabet Inc."
+}

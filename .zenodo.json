@@ -1,0 +1,60 @@
+{
+  "title": "QuicheCodeCert: Pure-Init Lean 4.37.0 & Rust+C-FFI Real-Code Formal Verification Suite for cloudflare/quiche (0.30.2)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting <code>cloudflare/quiche</code> pinned read-only at release tag <code>0.30.2</code> (commit <code>39247d722b59b470723cc4dad51ed2bad9f63d46</code>, <code>BSD-2-Clause</code>). Consuming verbatim vendored <code>ConstellationCore v1.5.0</code> across 5 pillars (<code>Protocol</code>, <code>ByteSec</code>, <code>CertComb</code>, <code>MemLayout</code>, <code>WireJson</code>; 21 refs), <code>QuicheCodeCert</code> formalizes six already-patched 2025-2026 advisories (<code>CVE-2025-7054</code>, <code>CVE-2026-12707</code>, <code>CVE-2026-12708</code>, <code>CVE-2026-12523</code>, <code>CVE-2025-4820</code>, <code>CVE-2026-11941</code>) plus two boundary mutants (<code>M1</code>, <code>M2</code>) across QUIC CID lifecycle, HTTP/3 + QPACK budgets, optimistic-ACK guards, and C-FFI CID iterator lifetime safety.</p><p>Across 41 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (40 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 99/99 Lake jobs), the campaign establishes <strong>98</strong> audited project-owned public theorems (<strong>90</strong> zero-axiom <code>[]</code>, <strong>8</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>254</strong> vendored canon theorems (<strong>352</strong> public theorems total), <strong>19</strong> anonymous headline restatements with <strong>36</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>8/8</strong> lowercase failing negative controls under <code>lean/neg/</code>, <strong>160/160</strong> live <code>cloudflare/quiche@0.30.2</code> differential parity vectors (80 accept / 80 reject, <code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>PASS_EXACT_PARITY</code>), and <strong>8/8</strong> isolated <code>TemporaryDirectory()</code> CVE-reintroduction kills (<code>live_repo_unchanged = true</code>). Anti-Goodhart Dual-TCB accounting places Tier-1 security specifications at <strong>0.9524%</strong> (41 / 4,305 project-owned LOC; 4-strata disjoint sum 41 + 543 + 1,102 + 2,619 = 4,305 LOC excluding 4,109 LOC vendored canon; 5-strata full-repo total 8,414 LOC, ratio 0.4873%; <code>rc trust-audit boundary</code> <code>beta_audit = 0.9148%</code> with C-FFI <code>unsafe</code> strictly scoped to <code>rust/ffi_shim/src/lib.rs</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh). Not affiliated with, endorsed by, or sponsored by Cloudflare, Inc., the IETF, Google LLC, or Alphabet Inc. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "quiche",
+    "QUIC",
+    "HTTP/3",
+    "QPACK",
+    "Rust",
+    "C-FFI",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25451905",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25552916",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25552947",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/cloudflare/quiche",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "H2",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-12707",
+  "ghsa_id": "GHSA-4q5x-gp38-rfp4",
+  "upstream_fix_commit": "439795b00f0adb37e198287a33673da0e82f1f4e",
+  "upstream_target": "cloudflare/quiche@0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "target_files": [
+    "quiche/src/lib.rs"
+  ],
+  "patch": "patches/H2.diff",
+  "patch_sha256": "8e7590dab8e9dc7996fd71284260eda8d522d63b96fa6a19fad3f86cc51312b3",
+  "lean_file": "lean/QuicheCodeCert/BugInjection/Historical/H2/Disproof.lean",
+  "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H2.buggy_not_safe",
+  "witness_token": "WITNESS_H2_PATH_EVENT_QUEUE_UNBOUNDED",
+  "description": "Revert PathEvent::ReusedSourceConnectionId deferral before insert_path in quiche/src/lib.rs (CVE-2026-12707)."
+}

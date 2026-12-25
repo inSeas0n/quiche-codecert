@@ -1,0 +1,18 @@
+{
+  "case_id": "H6",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-11941",
+  "ghsa_id": "GHSA-mh64-ph39-mrc9",
+  "upstream_fix_commit": "386ad632bef063aea503be1819f5fda503950876",
+  "upstream_target": "cloudflare/quiche@0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "target_files": [
+    "quiche/src/ffi.rs"
+  ],
+  "patch": "patches/H6.diff",
+  "patch_sha256": "9d801797dbcd51520f4ba78a92c30aa49eaecc67064c7873d9699c058aba32b4",
+  "lean_file": "lean/QuicheCodeCert/BugInjection/Historical/H6/Disproof.lean",
+  "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H6.buggy_not_safe",
+  "witness_token": "WITNESS_H6_CID_ITER_FFI_UAF",
+  "description": "Revert borrowing in quiche_connection_id_iter_next back to cloning owned ConnectionId dropped at scope exit (CVE-2026-11941)."
+}

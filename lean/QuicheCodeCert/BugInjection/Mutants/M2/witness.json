@@ -1,0 +1,18 @@
+{
+  "case_id": "M2",
+  "category": "mutant",
+  "advisory_id": "QUICHE-MUT-M2",
+  "ghsa_id": null,
+  "upstream_fix_commit": null,
+  "upstream_target": "cloudflare/quiche@0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "target_files": [
+    "quiche/src/h3/stream.rs"
+  ],
+  "patch": "patches/M2.diff",
+  "patch_sha256": "e574af2d7def11260aafa1b084541bbe450c653ff4f99f21d2d080e42118b508",
+  "lean_file": "lean/QuicheCodeCert/BugInjection/Mutants/M2/Disproof.lean",
+  "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Mutants.M2.buggy_not_safe",
+  "witness_token": "WITNESS_M2_H3_HEADERS_EARLY_LIMIT_BYPASS",
+  "description": "Mutant M2: remove early HEADERS frame payload length limit in Stream::set_frame_payload_len (quiche/src/h3/stream.rs)."
+}

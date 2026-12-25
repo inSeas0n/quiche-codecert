@@ -1,0 +1,257 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "QuicheCodeCert: Pure-Init Lean 4.37.0 & Rust+C-FFI Real-Code Formal Verification Suite for cloudflare/quiche (0.30.2)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal
+    verification and non-vacuity BugInjection disproof suite targeting `cloudflare/quiche` pinned
+    read-only at release tag `0.30.2` (commit `39247d722b59b470723cc4dad51ed2bad9f63d46`,
+    `BSD-2-Clause`). Consumes verbatim vendored `ConstellationCore v1.5.0` across 5 pillars
+    (`Protocol`, `ByteSec`, `CertComb`, `MemLayout`, `WireJson`; 21 canon references) to formalize
+    six already-patched 2025-2026 security advisories (`H1` CVE-2025-7054, `H2` CVE-2026-12707,
+    `H3` CVE-2026-12708, `H4` CVE-2026-12523, `H5` CVE-2025-4820, `H6` CVE-2026-11941) plus two
+    security boundary mutants (`M1` RFC 9000 active_connection_id_limit, `M2` HTTP/3 early
+    HEADERS frame payload limit) across QUIC CID lifecycle, HTTP/3 + QPACK memory budgets,
+    optimistic-ACK congestion guards, and C-FFI CID iterator lifetime safety. Across 41 positive
+    Pure-Init Lean modules under `lean/` (`lake_dir = "lean"`, 40 project-owned + 1 verbatim
+    vendored `ConstellationCoreSingle.lean`, 99/99 Lake jobs), proves 98 audited project-owned
+    public theorems (90 zero-axiom `[]`, 8 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`)
+    plus 254 vendored canon theorems (352 public theorems total), restates 19 anonymous headline
+    examples with 36 `#guard_msgs` axiom pins (`30 []`, `6 [propext]`) in `lean/Challenge.lean`,
+    refutes 8/8 lowercase failing negative controls (`lean/neg/neg_01..08.lean`), verifies
+    160/160 Lean-emitted golden vectors bit-for-bit against live `cloudflare/quiche@0.30.2`
+    (`80` accept + `80` reject, `agreement_rate = 1.0`, `pearson_r = 1.0`, `PASS_EXACT_PARITY`,
+    `CLEAR_PUBLIC_PATCHED_UPSTREAM`), catches 8/8 historical CVE and mutant reversions in isolated
+    `TemporaryDirectory()` runs (`live_repo_unchanged = true`), and enforces an Anti-Goodhart
+    Dual-TCB Tier-1 boundary of 0.9524% (41 / 4,305 project-owned LOC excluding 4,109 LOC
+    vendored canon; 8,414 full-repo LOC, full-repo ratio 0.4873%; `rc trust-audit boundary`
+    `beta_audit = 0.9148% <= 5.00%` with all `unsafe` strictly scoped to the 108-LOC C-FFI test
+    shim `rust/ffi_shim/src/lib.rs`). Independently replayed across 5/5 Lean 4 kernels
+    (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.NI"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68M12"
+    - "68M25"
+
+sources:
+  - title: "cloudflare/quiche: Savoury implementation of the QUIC transport protocol and HTTP/3 (tag 0.30.2, commit 39247d722b59b470723cc4dad51ed2bad9f63d46)"
+    authors:
+      - "Cloudflare quiche Contributors"
+    id: "https://github.com/cloudflare/quiche/tree/0.30.2"
+    type: "software"
+    location: "quiche/src/lib.rs, quiche/src/cid.rs, quiche/src/path.rs, quiche/src/ffi.rs, quiche/src/h3/mod.rs, quiche/src/h3/stream.rs, quiche/src/h3/qpack/decoder.rs, quiche/src/recovery/congestion/recovery.rs, quiche/src/recovery/gcongestion/recovery.rs, tokio-quiche/src/http3/driver/datagram.rs"
+    relationship: "formalizes"
+    license: "BSD-2-Clause"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream release tag 0.30.2 (17 LF-canonical SHA-256-locked files in artifacts/upstream_pin.json). All 8 invariants H1-H6 and M1-M2 achieve 160/160 live parity with PASS_EXACT_PARITY and CLEAR_PUBLIC_PATCHED_UPSTREAM."
+  - title: "ConstellationCore v1.5.0: Shared Pure-Init Lean 4 Verification Canon (Protocol, ByteSec, CertComb, MemLayout, WireJson)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25448872"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (225,993 B, 5,019 raw lines / 4,109 stripped code LOC, 254 public canon theorems, commit a48bb7a7f45f06b4008528ef8910ff870c16e7d2, SHA-256 81612c0a66d0f6a78d5bf24e82d7f6deb6fae7819a8c57b4f40f1d01357256fc), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25448872"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v1.5.0 across 5 pillars (Protocol, ByteSec, CertComb, MemLayout,
+      WireJson; 21 canon references) across all QUIC/HTTP/3/QPACK/FFI pillars.
+  - id: "https://doi.org/10.5281/zenodo.25451905"
+    relationship: "other"
+    note: >-
+      Companion Rust TLS 1.3 real-code formal verification campaign (RustlsCodeCert) in the
+      @inSeas0n Research Constellation.
+  - id: "https://doi.org/10.5281/zenodo.25552916"
+    relationship: "other"
+    note: >-
+      Companion C11 HTTP/TLS client formal verification campaign (CurlCodeCert) in the
+      @inSeas0n Research Constellation.
+  - id: "https://doi.org/10.5281/zenodo.25552947"
+    relationship: "other"
+    note: >-
+      Companion C11 TLS/X.509 formal verification campaign (OpenSSLCodeCert) in the
+      @inSeas0n Research Constellation.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml (v0.4),
+      and comparator.json convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        8/8 lowercase failing negative controls (`lean/neg/neg_*.lean`), executable Lean-to-Rust
+        golden-vector parity (160 vectors driving live `cloudflare/quiche@0.30.2` with
+        `#![forbid(unsafe_code)]` core harness + scoped `rust/ffi_shim`), 8/8 `BugInjection/`
+        machine-checked disproofs, isolated TempDir Rust CVE-reintroduction runner (`rust/`,
+        `patches/`, `scripts/run_cve_reintro.py`, `scripts/trust_audit.py`), and `agy-verify`
+        5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Cargo Rust/BoringSSL verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, BugInjection disproofs, negative controls, live Rust+C-FFI
+    parity checks, isolated CVE-reintroduction runs, and 5-kernel replays (`con-leche`, `con-ron`,
+    `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) were independently
+    machine-checked. Independent personal research by Jordan D. Endres; not affiliated with,
+    endorsed by, or sponsored by Cloudflare, Inc., the IETF, Google LLC, or Alphabet Inc.
+
+status:
+  scope: >-
+    Covers 41 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 40
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 99/99 Lake jobs,
+    0 `sorry`, 0 Mathlib), 8 lowercase failing negative controls (`lean/neg/neg_01..08.lean`),
+    8 surgical historical CVE & mutant unified Rust diffs (`patches/{H1..H6,M1,M2}.diff`), and a
+    live Cargo parity & witness harness (`rust/`, with `#![forbid(unsafe_code)]` on all safe
+    modules and C-FFI pointer checks explicitly scoped to `rust/ffi_shim/src/lib.rs`).
+    `lean/VerifyAxioms.lean` audits all 98 project-owned public theorems (90 zero-axiom `[]`,
+    8 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`; plus 254 vendored canon = 352 public
+    theorems total). `lean/Challenge.lean` restates 19 anonymous headline examples and axiom-pins
+    36 headline theorems (30 zero-axiom `[]`, 6 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`,
+    0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "QuicheCodeCert.Proofs.QuicCidLifecycle.retireSnapshotStep_safe"
+      file: "lean/QuicheCodeCert/Proofs/QuicCidLifecycle.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.QuicCidLifecycle.retireSnapshotRun_drains"
+      file: "lean/QuicheCodeCert/Proofs/QuicCidLifecycle.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.QuicCidLifecycle.retireQueueDec_strict_lt"
+      file: "lean/QuicheCodeCert/Proofs/QuicCidLifecycle.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.QuicCidLifecycle.pathEventCleanSys_safe"
+      file: "lean/QuicheCodeCert/Proofs/QuicCidLifecycle.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.QuicCidLifecycle.pathEventAdmitCount_le"
+      file: "lean/QuicheCodeCert/Proofs/QuicCidLifecycle.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.QuicCidLifecycle.activeCidInsertCheck_safe"
+      file: "lean/QuicheCodeCert/Proofs/QuicCidLifecycle.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.H3QpackBudget.pendingDgramCleanSys_safe"
+      file: "lean/QuicheCodeCert/Proofs/H3QpackBudget.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.H3QpackBudget.dgramBufferPushCount_le"
+      file: "lean/QuicheCodeCert/Proofs/H3QpackBudget.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.H3QpackBudget.dgramFlowIdValid_sound"
+      file: "lean/QuicheCodeCert/Proofs/H3QpackBudget.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.H3QpackBudget.qpackFieldSectionAllowed_safe"
+      file: "lean/QuicheCodeCert/Proofs/H3QpackBudget.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.H3QpackBudget.h3QpackMemoryAllowed_sound"
+      file: "lean/QuicheCodeCert/Proofs/H3QpackBudget.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.H3QpackBudget.h3HeadersFrameLenAllowed_safe"
+      file: "lean/QuicheCodeCert/Proofs/H3QpackBudget.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.H3QpackBudget.qpackEvictInsertAllowed_sound"
+      file: "lean/QuicheCodeCert/Proofs/H3QpackBudget.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.H3QpackBudget.h3BlockedStreamsMul_safe"
+      file: "lean/QuicheCodeCert/Proofs/H3QpackBudget.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.CongestionAckGuard.processAckWithSkipGuard_safe"
+      file: "lean/QuicheCodeCert/Proofs/CongestionAckGuard.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.CongestionAckGuard.ackRangeContains_sound"
+      file: "lean/QuicheCodeCert/Proofs/CongestionAckGuard.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.CongestionAckGuard.optimisticAckCwndDelta_zero_on_skip"
+      file: "lean/QuicheCodeCert/Proofs/CongestionAckGuard.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.CidIterFfiSafety.cidIterNextClean_zero_uaf"
+      file: "lean/QuicheCodeCert/Proofs/CidIterFfiSafety.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.CidIterFfiSafety.cidIterCleanSys_safe"
+      file: "lean/QuicheCodeCert/Proofs/CidIterFfiSafety.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.CidIterFfiSafety.cidIterNextClean_slice_in_bounds"
+      file: "lean/QuicheCodeCert/Proofs/CidIterFfiSafety.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.Compositional.quiche_all_eight_tier1_specs_hold"
+      file: "lean/QuicheCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.Compositional.quiche_joint_reachability_safe"
+      file: "lean/QuicheCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.Compositional.antiGoodhart_dual_tcb_dominance"
+      file: "lean/QuicheCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Proofs.Compositional.quiche_h3_header_and_json_crlf_hygiene"
+      file: "lean/QuicheCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Spec.VectorSchema.allGoldenVectors_length"
+      file: "lean/QuicheCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Spec.VectorSchema.allGoldenVectors_accept_count"
+      file: "lean/QuicheCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.Spec.VectorSchema.allGoldenVectors_reject_count"
+      file: "lean/QuicheCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.BugInjection.Historical.H1.buggy_not_safe"
+      file: "lean/QuicheCodeCert/BugInjection/Historical/H1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.BugInjection.Historical.H2.buggy_not_safe"
+      file: "lean/QuicheCodeCert/BugInjection/Historical/H2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.BugInjection.Historical.H3.buggy_not_safe"
+      file: "lean/QuicheCodeCert/BugInjection/Historical/H3/Disproof.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.BugInjection.Historical.H4.buggy_not_safe"
+      file: "lean/QuicheCodeCert/BugInjection/Historical/H4/Disproof.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.BugInjection.Historical.H5.buggy_not_safe"
+      file: "lean/QuicheCodeCert/BugInjection/Historical/H5/Disproof.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.BugInjection.Historical.H6.buggy_not_safe"
+      file: "lean/QuicheCodeCert/BugInjection/Historical/H6/Disproof.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.BugInjection.Mutants.M1.buggy_not_safe"
+      file: "lean/QuicheCodeCert/BugInjection/Mutants/M1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.BugInjection.Mutants.M2.buggy_not_safe"
+      file: "lean/QuicheCodeCert/BugInjection/Mutants/M2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "QuicheCodeCert.BugInjection.all_eight_reversions_disproved"
+      file: "lean/QuicheCodeCert/BugInjection/All.lean"
+      sorry_count: 0

@@ -1,0 +1,256 @@
+{
+  "schema_version": "quiche-cve-reintro-spec-v1",
+  "upstream_repo": "https://github.com/cloudflare/quiche",
+  "upstream_tag": "0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "language": "rust",
+  "compiler": "rustc 1.100.1 / cargo --offline --locked (quiche --no-default-features --features ffi + BoringSSL OPENSSL_NO_ASM)",
+  "patch_cwd": "third_party/quiche",
+  "verifier_cwd": ".",
+  "timeout_sec": 240,
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".github",
+    "target",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "assets",
+    "comparator",
+    "docs",
+    "lean",
+    "boringssl",
+    "boringssl_build",
+    "fuzz",
+    "tools"
+  ],
+  "cases": [
+    {
+      "case_id": "H1",
+      "id": "H1",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-7054",
+      "ghsa_id": "GHSA-m3hh-f9gh-74c2",
+      "target_file": "quiche/src/lib.rs",
+      "target_files": [
+        "quiche/src/lib.rs",
+        "quiche/src/cid.rs"
+      ],
+      "description": "Revert RETIRE_CONNECTION_ID snapshot loop in quiche/src/lib.rs back to infinite while-let spin on self-retirement (CVE-2025-7054).",
+      "patch": "patches/H1.diff",
+      "patch_sha256": "f27b0df212d4211a32d42ad145a6c3451fc4386f81d0a5e96e6778cde4e67329",
+      "patch_cwd": "third_party/quiche",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H1"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H1.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H1_RETIRE_CID_INFINITE_LOOP",
+      "expected_tokens": [
+        "WITNESS_H1_RETIRE_CID_INFINITE_LOOP"
+      ]
+    },
+    {
+      "case_id": "H2",
+      "id": "H2",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-12707",
+      "ghsa_id": "GHSA-4q5x-gp38-rfp4",
+      "target_file": "quiche/src/lib.rs",
+      "target_files": [
+        "quiche/src/lib.rs"
+      ],
+      "description": "Revert PathEvent::ReusedSourceConnectionId deferral before insert_path in quiche/src/lib.rs (CVE-2026-12707).",
+      "patch": "patches/H2.diff",
+      "patch_sha256": "8e7590dab8e9dc7996fd71284260eda8d522d63b96fa6a19fad3f86cc51312b3",
+      "patch_cwd": "third_party/quiche",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H2"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H2.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H2_PATH_EVENT_QUEUE_UNBOUNDED",
+      "expected_tokens": [
+        "WITNESS_H2_PATH_EVENT_QUEUE_UNBOUNDED"
+      ]
+    },
+    {
+      "case_id": "H3",
+      "id": "H3",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-12708",
+      "ghsa_id": "GHSA-wcm9-jv39-r963",
+      "target_file": "tokio-quiche/src/http3/driver/datagram.rs",
+      "target_files": [
+        "tokio-quiche/src/http3/driver/datagram.rs"
+      ],
+      "description": "Revert PENDING_DGRAM_CAPACITY eviction bound in tokio-quiche/src/http3/driver/datagram.rs (CVE-2026-12708).",
+      "patch": "patches/H3.diff",
+      "patch_sha256": "7cf176251830dbad7a13ddab0ce8c41df034f01f67db67cb4fd4ffd4cfeae8cf",
+      "patch_cwd": "third_party/quiche",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H3"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H3.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H3_H3_DGRAM_FLOW_MAP_UNBOUNDED",
+      "expected_tokens": [
+        "WITNESS_H3_H3_DGRAM_FLOW_MAP_UNBOUNDED"
+      ]
+    },
+    {
+      "case_id": "H4",
+      "id": "H4",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-12523",
+      "ghsa_id": "GHSA-4fgf-9xrr-88gf",
+      "target_file": "quiche/src/h3/qpack/decoder.rs",
+      "target_files": [
+        "quiche/src/h3/qpack/decoder.rs"
+      ],
+      "description": "Revert 32-byte RFC 9114 \u00a74.2.2 per-field overhead accounting in FieldListSizeTracker::on_field_start (CVE-2026-12523).",
+      "patch": "patches/H4.diff",
+      "patch_sha256": "fc308864a87b2e0357666629bbeae641a3127eb6cb1373cc03016e0133cc40ce",
+      "patch_cwd": "third_party/quiche",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H4"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H4.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H4_H3_QPACK_FIELD_BUDGET_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H4_H3_QPACK_FIELD_BUDGET_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H5",
+      "id": "H5",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-4820",
+      "ghsa_id": "GHSA-2v9p-3p3h-w56j",
+      "target_file": "quiche/src/recovery/congestion/recovery.rs",
+      "target_files": [
+        "quiche/src/recovery/congestion/recovery.rs",
+        "quiche/src/recovery/gcongestion/recovery.rs"
+      ],
+      "description": "Revert skip_pn OptimisticAckDetected check in both LegacyRecovery and GRecovery (CVE-2025-4820).",
+      "patch": "patches/H5.diff",
+      "patch_sha256": "125f17a4d4781c1bbef76abfd916c98a3ee0e7223a160224f6cac6fe08c295ef",
+      "patch_cwd": "third_party/quiche",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H5"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H5.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H5_OPTIMISTIC_ACK_CWND_INFLATION",
+      "expected_tokens": [
+        "WITNESS_H5_OPTIMISTIC_ACK_CWND_INFLATION"
+      ]
+    },
+    {
+      "case_id": "H6",
+      "id": "H6",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-11941",
+      "ghsa_id": "GHSA-mh64-ph39-mrc9",
+      "target_file": "quiche/src/ffi.rs",
+      "target_files": [
+        "quiche/src/ffi.rs"
+      ],
+      "description": "Revert borrowing in quiche_connection_id_iter_next back to cloning owned ConnectionId dropped at scope exit (CVE-2026-11941).",
+      "patch": "patches/H6.diff",
+      "patch_sha256": "9d801797dbcd51520f4ba78a92c30aa49eaecc67064c7873d9699c058aba32b4",
+      "patch_cwd": "third_party/quiche",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H6"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H6.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H6_CID_ITER_FFI_UAF",
+      "expected_tokens": [
+        "WITNESS_H6_CID_ITER_FFI_UAF"
+      ]
+    },
+    {
+      "case_id": "M1",
+      "id": "M1",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "advisory_id": "QUICHE-MUT-M1",
+      "ghsa_id": null,
+      "target_file": "quiche/src/cid.rs",
+      "target_files": [
+        "quiche/src/cid.rs"
+      ],
+      "description": "Mutant M1: remove active_connection_id_limit capacity enforcement in BoundedNonEmptyConnectionIdVecDeque::insert (quiche/src/cid.rs).",
+      "patch": "patches/M1.diff",
+      "patch_sha256": "87baa94e2f97e4d3b182bf335bd8657a1ee63c1bb063665e84aeb791cc7eb68c",
+      "patch_cwd": "third_party/quiche",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M1"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Mutants.M1.buggy_not_safe",
+      "expected_witness_token": "WITNESS_M1_ACTIVE_CID_LIMIT_BYPASS",
+      "expected_tokens": [
+        "WITNESS_M1_ACTIVE_CID_LIMIT_BYPASS"
+      ]
+    },
+    {
+      "case_id": "M2",
+      "id": "M2",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "advisory_id": "QUICHE-MUT-M2",
+      "ghsa_id": null,
+      "target_file": "quiche/src/h3/stream.rs",
+      "target_files": [
+        "quiche/src/h3/stream.rs"
+      ],
+      "description": "Mutant M2: remove early HEADERS frame payload length limit in Stream::set_frame_payload_len (quiche/src/h3/stream.rs).",
+      "patch": "patches/M2.diff",
+      "patch_sha256": "e574af2d7def11260aafa1b084541bbe450c653ff4f99f21d2d080e42118b508",
+      "patch_cwd": "third_party/quiche",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M2"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Mutants.M2.buggy_not_safe",
+      "expected_witness_token": "WITNESS_M2_H3_HEADERS_EARLY_LIMIT_BYPASS",
+      "expected_tokens": [
+        "WITNESS_M2_H3_HEADERS_EARLY_LIMIT_BYPASS"
+      ]
+    }
+  ]
+}

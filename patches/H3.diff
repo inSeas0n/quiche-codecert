@@ -1,0 +1,17 @@
+--- a/tokio-quiche/src/http3/driver/datagram.rs
++++ b/tokio-quiche/src/http3/driver/datagram.rs
+@@ -228,13 +228,7 @@
+     /// if the buffer is still at capacity the oldest entry is dropped.
+     pub(crate) fn push(&mut self, flow_id: DgramFlowId, dgram: InboundFrame) {
+         self.expire();
+-        if self.dgrams.len() >= PENDING_DGRAM_CAPACITY {
+-            // This debug_assert is not possible in the current but we have
+-            // it here as a defensive measure. It being a no-op in prod is
+-            // fine in any case.
+-            debug_assert_eq!(self.dgrams.len(), PENDING_DGRAM_CAPACITY);
+-            self.pop_oldest();
+-        }
++        // REVERTED CVE-2026-12708: omit PENDING_DGRAM_CAPACITY eviction bound.
+ 
+         let id = PendingDgramId(self.next_id);
+         self.next_id = self.next_id.wrapping_add(1);

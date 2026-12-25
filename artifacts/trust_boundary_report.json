@@ -1,0 +1,432 @@
+{
+  "schema_version": "quiche-trust-boundary-v1",
+  "repo_root": ".",
+  "files_scanned": 54,
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_spec_loc": 41,
+  "tier2_model_loc": 543,
+  "verified_lean_loc": 1645,
+  "disjoint_proof_lean_loc": 1102,
+  "safe_host_loc": 2619,
+  "scoped_ffi_shim_loc": 108,
+  "project_owned_loc": 4305,
+  "vendored_canon_loc": 4109,
+  "full_repo_loc": 8414,
+  "tier1_ratio_pct": 0.9524,
+  "full_repo_ratio_pct": 0.4873,
+  "tier1_transitive_loc": 298,
+  "tier1_transitive_pct": 6.9222,
+  "tier1_budget_pct": 5.0,
+  "scoped_ffi_shims": [
+    "rust/ffi_shim/src/lib.rs"
+  ],
+  "lean_forbidden_hits": [],
+  "rust_unsafe_hits": [],
+  "rust_missing_forbid_hits": [],
+  "py_forbidden_hits": [],
+  "passed": true,
+  "per_file": [
+    {
+      "path": "lean/Challenge.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 118
+    },
+    {
+      "path": "lean/EmitGoldenVectors.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 33
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/All.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 31
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H1/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 9
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H1/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 10
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H1/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 14
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H2/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 10
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H2/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 17
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H2/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 9
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H3/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 10
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H3/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 17
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H3/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 9
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H4/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 9
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H4/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 10
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H4/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 19
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H5/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 10
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H5/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 10
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H5/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 10
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H6/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 10
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H6/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 15
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Historical/H6/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 8
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Mutants/M1/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 9
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Mutants/M1/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 8
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Mutants/M1/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 7
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Mutants/M2/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 9
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Mutants/M2/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 10
+    },
+    {
+      "path": "lean/QuicheCodeCert/BugInjection/Mutants/M2/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 7
+    },
+    {
+      "path": "lean/QuicheCodeCert/Proofs/CidIterFfiSafety.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 81
+    },
+    {
+      "path": "lean/QuicheCodeCert/Proofs/Compositional.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 59
+    },
+    {
+      "path": "lean/QuicheCodeCert/Proofs/CongestionAckGuard.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 29
+    },
+    {
+      "path": "lean/QuicheCodeCert/Proofs/H3QpackBudget.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 156
+    },
+    {
+      "path": "lean/QuicheCodeCert/Proofs/QuicCidLifecycle.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 129
+    },
+    {
+      "path": "lean/QuicheCodeCert/Spec/CidIterFfiSafety.lean",
+      "lang": "lean",
+      "stratum": "tier2_model",
+      "loc": 88
+    },
+    {
+      "path": "lean/QuicheCodeCert/Spec/CongestionAckGuard.lean",
+      "lang": "lean",
+      "stratum": "tier2_model",
+      "loc": 26
+    },
+    {
+      "path": "lean/QuicheCodeCert/Spec/H3QpackBudget.lean",
+      "lang": "lean",
+      "stratum": "tier2_model",
+      "loc": 79
+    },
+    {
+      "path": "lean/QuicheCodeCert/Spec/QuicCidLifecycle.lean",
+      "lang": "lean",
+      "stratum": "tier2_model",
+      "loc": 64
+    },
+    {
+      "path": "lean/QuicheCodeCert/Spec/SecuritySpec.lean",
+      "lang": "lean",
+      "stratum": "tier1_security_spec",
+      "loc": 41
+    },
+    {
+      "path": "lean/QuicheCodeCert/Spec/VectorSchema.lean",
+      "lang": "lean",
+      "stratum": "tier2_model",
+      "loc": 286
+    },
+    {
+      "path": "lean/QuicheCodeCert.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 13
+    },
+    {
+      "path": "lean/Vendor/ConstellationCoreSingle.lean",
+      "lang": "lean",
+      "stratum": "vendored_canon",
+      "loc": 4109
+    },
+    {
+      "path": "lean/VerifyAxioms.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 197
+    },
+    {
+      "path": "rust/build.rs",
+      "lang": "rust",
+      "stratum": "safe_host_rust",
+      "loc": 97,
+      "forbid_unsafe_code": true,
+      "scoped_ffi_shim": false
+    },
+    {
+      "path": "rust/ffi_shim/src/lib.rs",
+      "lang": "rust",
+      "stratum": "safe_host_rust_scoped_ffi",
+      "loc": 108,
+      "forbid_unsafe_code": false,
+      "scoped_ffi_shim": true
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "lang": "rust",
+      "stratum": "safe_host_rust",
+      "loc": 155,
+      "forbid_unsafe_code": true,
+      "scoped_ffi_shim": false
+    },
+    {
+      "path": "rust/tests/bug_injection_witnesses.rs",
+      "lang": "rust",
+      "stratum": "safe_host_rust",
+      "loc": 422,
+      "forbid_unsafe_code": true,
+      "scoped_ffi_shim": false
+    },
+    {
+      "path": "rust/tests/golden_vectors_parity.rs",
+      "lang": "rust",
+      "stratum": "safe_host_rust",
+      "loc": 346,
+      "forbid_unsafe_code": true,
+      "scoped_ffi_shim": false
+    },
+    {
+      "path": "scripts/audit_live_quiche.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 169
+    },
+    {
+      "path": "scripts/build_boringssl.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 75
+    },
+    {
+      "path": "scripts/build_comparator.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 73
+    },
+    {
+      "path": "scripts/emit_exports.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 120
+    },
+    {
+      "path": "scripts/run_cve_reintro.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 250
+    },
+    {
+      "path": "scripts/trust_audit.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 419
+    },
+    {
+      "path": "scripts/verify_all.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 151
+    },
+    {
+      "path": "tests/test_quiche_codecert.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 234
+    }
+  ],
+  "self_test": {
+    "schema_version": "quiche-trust-audit-selftest-v1",
+    "total": 12,
+    "passed_count": 12,
+    "passed": true,
+    "checks": [
+      {
+        "name": "anti_goodhart_vendor_excluded",
+        "ok": true,
+        "detail": "owned=20.0% full=3.3333%"
+      },
+      {
+        "name": "reject_zero_tier1_loc",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reject_silent_pass_mirage_rc0",
+        "ok": true,
+        "detail": "FAIL_SILENT_PASS_MIRAGE"
+      },
+      {
+        "name": "reject_compile_error_spoofing_witness",
+        "ok": true,
+        "detail": "FAIL_COMPILE_ERROR_NOT_WITNESS"
+      },
+      {
+        "name": "accept_real_witness_failure",
+        "ok": true,
+        "detail": "PASS_BUG_CAUGHT"
+      },
+      {
+        "name": "reject_rust_string_spoofed_forbid_unsafe",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reject_rust_unsafe_after_quote_char_literal",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reject_unsafe_after_slash_star_string_literal",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reject_lean_sorry_after_dash_string_literal",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reject_lean_char_quote_and_primed_ident",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reject_python_eval_after_string_literal",
+        "ok": true,
+        "detail": "['L2:eval()']"
+      },
+      {
+        "name": "reject_lean_axiom_in_tier1_security_spec",
+        "ok": true,
+        "detail": "['lean/QuicheCodeCert/Spec/SecuritySpec.lean:L1:axiom']"
+      }
+    ]
+  }
+}

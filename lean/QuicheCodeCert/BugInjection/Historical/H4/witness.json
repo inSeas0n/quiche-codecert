@@ -1,0 +1,18 @@
+{
+  "case_id": "H4",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-12523",
+  "ghsa_id": "GHSA-4fgf-9xrr-88gf",
+  "upstream_fix_commit": "8215ecdd74a809f1389784c5cd694fa1603d8da7",
+  "upstream_target": "cloudflare/quiche@0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "target_files": [
+    "quiche/src/h3/qpack/decoder.rs"
+  ],
+  "patch": "patches/H4.diff",
+  "patch_sha256": "fc308864a87b2e0357666629bbeae641a3127eb6cb1373cc03016e0133cc40ce",
+  "lean_file": "lean/QuicheCodeCert/BugInjection/Historical/H4/Disproof.lean",
+  "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Historical.H4.buggy_not_safe",
+  "witness_token": "WITNESS_H4_H3_QPACK_FIELD_BUDGET_BYPASS",
+  "description": "Revert 32-byte RFC 9114 \u00a74.2.2 per-field overhead accounting in FieldListSizeTracker::on_field_start (CVE-2026-12523)."
+}

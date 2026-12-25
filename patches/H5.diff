@@ -1,0 +1,36 @@
+--- a/quiche/src/recovery/congestion/recovery.rs
++++ b/quiche/src/recovery/congestion/recovery.rs
+@@ -139,13 +139,8 @@
+             .max(largest_ack_received);
+ 
+         for peer_sent_range in peer_sent_ack_ranges.iter() {
+-            if skip_pn.is_some_and(|skip_pn| peer_sent_range.contains(&skip_pn)) {
+-                // https://www.rfc-editor.org/rfc/rfc9000#section-13.1
+-                // An endpoint SHOULD treat receipt of an acknowledgment
+-                // for a packet it did not send as
+-                // a connection error of type PROTOCOL_VIOLATION
+-                return Err(Error::OptimisticAckDetected);
+-            }
++            // REVERTED CVE-2025-4820: omit skipped packet-number optimistic ACK check.
++            let _ = skip_pn;
+ 
+             // Because packets always have incrementing numbers, they are always
+             // in sorted order.
+--- a/quiche/src/recovery/gcongestion/recovery.rs
++++ b/quiche/src/recovery/gcongestion/recovery.rs
+@@ -209,13 +209,8 @@
+             .max(largest_ack_received);
+ 
+         for peer_sent_range in peer_sent_ack_ranges.iter() {
+-            if skip_pn.is_some_and(|skip_pn| peer_sent_range.contains(&skip_pn)) {
+-                // https://www.rfc-editor.org/rfc/rfc9000#section-13.1
+-                // An endpoint SHOULD treat receipt of an acknowledgment
+-                // for a packet it did not send as
+-                // a connection error of type PROTOCOL_VIOLATION
+-                return Err(Error::OptimisticAckDetected);
+-            }
++            // REVERTED CVE-2025-4820: omit skipped packet-number optimistic ACK check.
++            let _ = skip_pn;
+ 
+             // Because packets always have incrementing numbers, they are always
+             // in sorted order.

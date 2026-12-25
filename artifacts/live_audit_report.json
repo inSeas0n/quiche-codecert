@@ -1,0 +1,82 @@
+{
+  "schema_version": "quiche-live-audit-v1",
+  "upstream_target": "cloudflare/quiche@0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "checkout_present": true,
+  "pinned_files_count": 17,
+  "pin_verified": true,
+  "pin_mismatches": [],
+  "surface_checks_total": 9,
+  "surface_checks_passed": 9,
+  "unpatched_defects": 0,
+  "auto_embargo_latched": false,
+  "cve_reintro_verified": true,
+  "parity_verified": true,
+  "ghsa_patched_verified": true,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "checks": [
+    {
+      "id": "H1_CVE_2025_7054",
+      "file": "quiche/src/lib.rs",
+      "description": "Snapshot RETIRE_CONNECTION_ID emission loop (`for seq_num in retire_dcid_seqs`)",
+      "ok": true,
+      "missing_anchors": []
+    },
+    {
+      "id": "H2_CVE_2026_12707",
+      "file": "quiche/src/lib.rs",
+      "description": "Deferred ReusedSourceConnectionId emission after insert_path",
+      "ok": true,
+      "missing_anchors": []
+    },
+    {
+      "id": "H3_CVE_2026_12708",
+      "file": "tokio-quiche/src/http3/driver/datagram.rs",
+      "description": "Bounded PendingDgramBuffer eviction at PENDING_DGRAM_CAPACITY",
+      "ok": true,
+      "missing_anchors": []
+    },
+    {
+      "id": "H4_CVE_2026_12523",
+      "file": "quiche/src/h3/qpack/decoder.rs",
+      "description": "RFC 9114 \u00a74.2.2 32-byte per-field overhead in FieldListSizeTracker",
+      "ok": true,
+      "missing_anchors": []
+    },
+    {
+      "id": "H5_CVE_2025_4820_legacy",
+      "file": "quiche/src/recovery/congestion/recovery.rs",
+      "description": "Optimistic ACK skipped packet-number check in LegacyRecovery",
+      "ok": true,
+      "missing_anchors": []
+    },
+    {
+      "id": "H5_CVE_2025_4820_gcongestion",
+      "file": "quiche/src/recovery/gcongestion/recovery.rs",
+      "description": "Optimistic ACK skipped packet-number check in GRecovery",
+      "ok": true,
+      "missing_anchors": []
+    },
+    {
+      "id": "H6_CVE_2026_11941",
+      "file": "quiche/src/ffi.rs",
+      "description": "Borrowing quiche_connection_id_iter_next and owning quiche_conn_retired_scid_iter",
+      "ok": true,
+      "missing_anchors": []
+    },
+    {
+      "id": "M1_ACTIVE_CID_LIMIT",
+      "file": "quiche/src/cid.rs",
+      "description": "RFC 9000 active_connection_id_limit capacity enforcement",
+      "ok": true,
+      "missing_anchors": []
+    },
+    {
+      "id": "M2_H3_HEADERS_EARLY_LIMIT",
+      "file": "quiche/src/h3/stream.rs",
+      "description": "Early HEADERS frame payload length rejection in set_frame_payload_len",
+      "ok": true,
+      "missing_anchors": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "M1",
+  "category": "mutant",
+  "advisory_id": "QUICHE-MUT-M1",
+  "ghsa_id": null,
+  "upstream_fix_commit": null,
+  "upstream_target": "cloudflare/quiche@0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "target_files": [
+    "quiche/src/cid.rs"
+  ],
+  "patch": "patches/M1.diff",
+  "patch_sha256": "87baa94e2f97e4d3b182bf335bd8657a1ee63c1bb063665e84aeb791cc7eb68c",
+  "lean_file": "lean/QuicheCodeCert/BugInjection/Mutants/M1/Disproof.lean",
+  "lean_disproof_theorem": "QuicheCodeCert.BugInjection.Mutants.M1.buggy_not_safe",
+  "witness_token": "WITNESS_M1_ACTIVE_CID_LIMIT_BYPASS",
+  "description": "Mutant M1: remove active_connection_id_limit capacity enforcement in BoundedNonEmptyConnectionIdVecDeque::insert (quiche/src/cid.rs)."
+}

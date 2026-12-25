@@ -1,0 +1,50 @@
+{
+  "schema": "connectome.conference.prepublish_gate.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_PREPUBLISH_READY",
+  "repo_root": ".",
+  "require_all": true,
+  "all_three_verified": true,
+  "checks": [
+    {
+      "name": "citation_checker",
+      "supplied": true,
+      "passed": true,
+      "status": "PASS",
+      "detail": "0 unresolved or fabricated references",
+      "metrics": {
+        "path": "artifacts/citation_audit_summary.json",
+        "unresolved_or_fabricated_refs": 0
+      }
+    },
+    {
+      "name": "deep_review",
+      "supplied": true,
+      "passed": true,
+      "status": "PASS",
+      "detail": "non-empty review report present with no unresolved blockers",
+      "metrics": {
+        "path": "artifacts/deep_review_report.md",
+        "bytes": 9107,
+        "sha256": "554a30def4c640432288648c0998bafe0793a4a5422a53b78010e3efdd4b88a1"
+      }
+    },
+    {
+      "name": "trust_audit",
+      "supplied": true,
+      "passed": true,
+      "status": "PASS",
+      "detail": "trust-audit receipt passed",
+      "metrics": {
+        "path": "artifacts/rc_trust_boundary_receipt.json",
+        "schema": "connectome.trust_audit.boundary.v1",
+        "verdict": "PASS_BOUNDARY_WITHIN_BUDGET",
+        "beta_audit": 0.009148
+      }
+    }
+  ],
+  "generated_utc": "2026-12-25T18:28:45Z",
+  "gpu_vram_mib": 0,
+  "read_only": true
+}

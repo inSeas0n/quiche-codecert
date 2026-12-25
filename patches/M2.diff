@@ -1,0 +1,14 @@
+--- a/quiche/src/h3/stream.rs
++++ b/quiche/src/h3/stream.rs
+@@ -455,9 +455,8 @@
+             Some(frame::DATA_FRAME_TYPE_ID) => (State::Data, false),
+ 
+             Some(frame::HEADERS_FRAME_TYPE_ID) => {
+-                if len > self.max_encoded_headers_payload_size {
+-                    return Err(Error::ExcessiveLoad);
+-                }
++                // MUTANT M2: drop early HEADERS frame length limit check.
++                let _ = len;
+ 
+                 (State::FramePayload, true)
+             },

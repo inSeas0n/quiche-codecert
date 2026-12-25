@@ -1,0 +1,23 @@
+--- a/quiche/src/cid.rs
++++ b/quiche/src/cid.rs
+@@ -162,9 +162,7 @@
+         match self.get_mut(e.seq) {
+             Some(oe) => *oe = e,
+             None => {
+-                if self.inner.len() >= self.capacity {
+-                    return Err(Error::IdLimit);
+-                }
++                // MUTANT M1: drop BoundedNonEmptyConnectionIdVecDeque capacity guard.
+                 self.inner.push_back(e);
+             },
+         };
+@@ -391,7 +389,8 @@
+         // limit. If the host agrees to retire old CIDs, it can store up to
+         // (2 * source_active_conn_id - 1) source CIDs. This limit is enforced
+         // when calling `self.scids.insert()`.
+-        if self.scids.len() >= self.source_conn_id_limit {
++        // MUTANT M1: drop RFC 9000 active_connection_id_limit guard in new_scid.
++        if false && self.scids.len() >= self.source_conn_id_limit {
+             if !retire_if_needed {
+                 return Err(Error::IdLimit);
+             }

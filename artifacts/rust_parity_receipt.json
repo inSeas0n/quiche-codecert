@@ -1,0 +1,15 @@
+{
+  "schema_version": "quiche-rust-parity-receipt-v1",
+  "upstream_target": "cloudflare/quiche@0.30.2",
+  "upstream_commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "total_vectors": 160,
+  "checked_vectors": 160,
+  "accept_vectors": 80,
+  "reject_vectors": 80,
+  "matched_vectors": 160,
+  "mismatches": [],
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "status": "PASS_EXACT_PARITY",
+  "zero_day_embargo_triggered": false
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "connectome.trust_audit.boundary.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_BOUNDARY_WITHIN_BUDGET",
+  "repo_root": ".",
+  "max_unverified_ratio": 0.05,
+  "fail_on_sorry": true,
+  "files_scanned": 54,
+  "lean_files_scanned": 41,
+  "total_loc": 8417,
+  "machine_verified_loc": 5795,
+  "safe_host_loc": 2545,
+  "boundary_loc": 77,
+  "beta_audit": 0.009148,
+  "sorry_count": 0,
+  "critical_lean_hole_count": 0,
+  "boundary_count": 11,
+  "counts_by_kind": {
+    "rust_extern_ffi": 1,
+    "rust_unsafe": 10
+  },
+  "tainted_lean_files": [],
+  "boundary_items": [
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 14,
+      "language": "rust",
+      "kind": "rust_extern_ffi",
+      "severity": "high",
+      "snippet": "extern \"C\" {",
+      "span_lines": 10
+    },
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 39,
+      "language": "rust",
+      "kind": "rust_unsafe",
+      "severity": "high",
+      "snippet": "let iter = unsafe { quiche_conn_source_ids((conn as *const quiche::Connection).cast()) };",
+      "span_lines": 1
+    },
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 41,
+      "language": "rust",
+      "kind": "rust_unsafe",
+      "severity": "high",
+      "snippet": "let outcome = unsafe { step_iter_and_check(iter, step_1idx, true) };",
+      "span_lines": 1
+    },
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 42,
+      "language": "rust",
+      "kind": "rust_unsafe",
+      "severity": "high",
+      "snippet": "unsafe { quiche_connection_id_iter_free(iter) };",
+      "span_lines": 1
+    },
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 52,
+      "language": "rust",
+      "kind": "rust_unsafe",
+      "severity": "high",
+      "snippet": "let iter = unsafe { quiche_conn_retired_scid_iter((conn as *mut quiche::Connection).cast()) };",
+      "span_lines": 1
+    },
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 54,
+      "language": "rust",
+      "kind": "rust_unsafe",
+      "severity": "high",
+      "snippet": "let outcome = unsafe { step_iter_and_check(iter, step_1idx, true) };",
+      "span_lines": 1
+    },
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 55,
+      "language": "rust",
+      "kind": "rust_unsafe",
+      "severity": "high",
+      "snippet": "unsafe { quiche_connection_id_iter_free(iter) };",
+      "span_lines": 1
+    },
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 66,
+      "language": "rust",
+      "kind": "rust_unsafe",
+      "severity": "high",
+      "snippet": "let iter = unsafe { quiche_conn_retired_scid_iter((conn as *mut quiche::Connection).cast()) };",
+      "span_lines": 1
+    },
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 68,
+      "language": "rust",
+      "kind": "rust_unsafe",
+      "severity": "high",
+      "snippet": "let outcome = unsafe { step_iter_and_check(iter, step_1idx, false) };",
+      "span_lines": 1
+    },
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 69,
+      "language": "rust",
+      "kind": "rust_unsafe",
+      "severity": "high",
+      "snippet": "unsafe { quiche_connection_id_iter_free(iter) };",
+      "span_lines": 1
+    },
+    {
+      "rel_path": "rust/ffi_shim/src/lib.rs",
+      "line_no": 73,
+      "language": "rust",
+      "kind": "rust_unsafe",
+      "severity": "high",
+      "snippet": "unsafe fn step_iter_and_check(",
+      "span_lines": 58
+    }
+  ],
+  "human_review_packet": "# Trust-Boundary Human-Review Packet: quiche-codecert\nVerdict: PASS_BOUNDARY_WITHIN_BUDGET | beta_audit=0.9148% (limit 5.00%) | total_loc=8417 (verified=5795, safe_host=2545, boundary=77) | sorry=0 | items=11\n## Prioritized Review Queue (Critical -> High -> Medium)\n- [HIGH] rust_extern_ffi | rust/ffi_shim/src/lib.rs:14 (+9L) | `extern \"C\" {`\n- [HIGH] rust_unsafe | rust/ffi_shim/src/lib.rs:39 | `let iter = unsafe { quiche_conn_source_ids((conn as *const quiche::Connection).cast()) };`\n- [HIGH] rust_unsafe | rust/ffi_shim/src/lib.rs:41 | `let outcome = unsafe { step_iter_and_check(iter, step_1idx, true) };`\n- [HIGH] rust_unsafe | rust/ffi_shim/src/lib.rs:42 | `unsafe { quiche_connection_id_iter_free(iter) };`\n- [HIGH] rust_unsafe | rust/ffi_shim/src/lib.rs:52 | `let iter = unsafe { quiche_conn_retired_scid_iter((conn as *mut quiche::Connection).cast()) };`\n- [HIGH] rust_unsafe | rust/ffi_shim/src/lib.rs:54 | `let outcome = unsafe { step_iter_and_check(iter, step_1idx, true) };`\n- [HIGH] rust_unsafe | rust/ffi_shim/src/lib.rs:55 | `unsafe { quiche_connection_id_iter_free(iter) };`\n- [HIGH] rust_unsafe | rust/ffi_shim/src/lib.rs:66 | `let iter = unsafe { quiche_conn_retired_scid_iter((conn as *mut quiche::Connection).cast()) };`\n- [HIGH] rust_unsafe | rust/ffi_shim/src/lib.rs:68 | `let outcome = unsafe { step_iter_and_check(iter, step_1idx, false) };`\n- [HIGH] rust_unsafe | rust/ffi_shim/src/lib.rs:69 | `unsafe { quiche_connection_id_iter_free(iter) };`\n- [HIGH] rust_unsafe | rust/ffi_shim/src/lib.rs:73 (+57L) | `unsafe fn step_iter_and_check(`\n",
+  "review_packet_bytes": 1567,
+  "review_packet_truncated": false,
+  "generated_utc": "2026-12-25T18:12:25Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

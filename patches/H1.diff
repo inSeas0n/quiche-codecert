@@ -1,0 +1,50 @@
+--- a/quiche/src/lib.rs
++++ b/quiche/src/lib.rs
+@@ -5081,10 +5081,10 @@
+                 }
+             }
+ 
+-            // Create RETIRE_CONNECTION_ID frames as needed.
+-            let retire_dcid_seqs = self.ids.retire_dcid_seqs();
+-
+-            for seq_num in retire_dcid_seqs {
++            // Create RETIRE_CONNECTION_ID frames as needed. (REVERTED CVE-2025-7054)
++            while let Some(seq_num) =
++                self.ids.retire_dcid_seqs().iter().next().copied()
++            {
+                 // The sequence number specified in a RETIRE_CONNECTION_ID frame
+                 // MUST NOT refer to the Destination Connection ID field of the
+                 // packet in which the frame is contained.
+--- a/quiche/src/cid.rs
++++ b/quiche/src/cid.rs
+@@ -528,20 +528,22 @@
+                 return Err(Error::OutOfIdentifiers);
+             }
+ 
+-            // To avoid exceeding the capacity of the inner `VecDeque`, we first
+-            // remove the elements and then insert the new one.
+-            self.dcids.retire_prior_to(retire_prior_to, |e| {
++            // REVERTED pre-0.24.5 partition_point retirement (exposes CVE-2025-7054).
++            let index = self
++                .dcids
++                .inner
++                .partition_point(|e| e.seq < retire_prior_to);
++
++            for e in self.dcids.inner.drain(..index) {
+                 if let Some(pid) = e.path_id {
+                     retired_path_ids.push((e.seq, pid));
+                 }
+ 
+                 if let Err(e) = retired.insert(e.seq) {
+-                    // Keep the first error we encounter and report it _after_
+-                    // inserting the new DCID. We still have to process the
+-                    // remaining retired DCIDs.
+-                    retired_dcid_queue_err.get_or_insert(e);
++                    retired_dcid_queue_err = Some(e);
++                    break;
+                 }
+-            });
++            }
+ 
+             self.largest_peer_retire_prior_to = retire_prior_to;
+         }

@@ -1,0 +1,147 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 8,
+  "passed_cases": 8,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H1",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H1_RETIRE_CID_INFINITE_LOOP",
+        "WITNESS_H1_RETIRE_CID_INFINITE_LOOP"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H1_RETIRE_CID_INFINITE_LOOP', 'WITNESS_H1_RETIRE_CID_INFINITE_LOOP']",
+      "stdout_tail": "CE=1` environment variable to display a backtrace\n\nthread 'witness_h1_retire_cid_infinite_loop' (40972) panicked at tests\\bug_injection_witnesses.rs:38:13:\nWITNESS_H1_RETIRE_CID_INFINITE_LOOP: upstream test tests::connection_id_retire_exotic_sequence::cc_algorithm_name_1___cubic__::discard_1_true hung > 3s (infinite loop triggered)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H2",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H2_PATH_EVENT_QUEUE_UNBOUNDED",
+        "WITNESS_H2_PATH_EVENT_QUEUE_UNBOUNDED"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H2_PATH_EVENT_QUEUE_UNBOUNDED', 'WITNESS_H2_PATH_EVENT_QUEUE_UNBOUNDED']",
+      "stdout_tail": "201 events for 200 rotated ports)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'witness_h2_path_event_queue_unbounded' (62028) panicked at tests\\bug_injection_witnesses.rs:38:13:\nWITNESS_H2_PATH_EVENT_QUEUE_UNBOUNDED: server PathEvent queue grew unboundedly (201 events for 200 rotated ports)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H3",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H3_H3_DGRAM_FLOW_MAP_UNBOUNDED",
+        "WITNESS_H3_H3_DGRAM_FLOW_MAP_UNBOUNDED"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H3_H3_DGRAM_FLOW_MAP_UNBOUNDED', 'WITNESS_H3_H3_DGRAM_FLOW_MAP_UNBOUNDED']",
+      "stdout_tail": "MAP_UNBOUNDED: PendingDgramBuffer len 2112 exceeded cap 2048\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'witness_h3_h3_dgram_flow_map_unbounded' (44508) panicked at tests\\bug_injection_witnesses.rs:38:13:\nWITNESS_H3_H3_DGRAM_FLOW_MAP_UNBOUNDED: PendingDgramBuffer len 2112 exceeded cap 2048\nerror: test failed, to rerun pass `--test bug_injection_witnesses`",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H4",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H4_H3_QPACK_FIELD_BUDGET_BYPASS",
+        "WITNESS_H4_H3_QPACK_FIELD_BUDGET_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H4_H3_QPACK_FIELD_BUDGET_BYPASS', 'WITNESS_H4_H3_QPACK_FIELD_BUDGET_BYPASS']",
+      "stdout_tail": "_field_section_size=260\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'witness_h4_h3_qpack_field_budget_bypass' (58900) panicked at tests\\bug_injection_witnesses.rs:38:13:\nWITNESS_H4_H3_QPACK_FIELD_BUDGET_BYPASS: server accepted 592-byte RFC 9114 field section under max_field_section_size=260\nerror: test failed, to rerun pass `--test bug_injection_witnesses`",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H5",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H5_OPTIMISTIC_ACK_CWND_INFLATION",
+        "WITNESS_H5_OPTIMISTIC_ACK_CWND_INFLATION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H5_OPTIMISTIC_ACK_CWND_INFLATION', 'WITNESS_H5_OPTIMISTIC_ACK_CWND_INFLATION']",
+      "stdout_tail": "th `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'witness_h5_optimistic_ack_cwnd_inflation' (46092) panicked at tests\\bug_injection_witnesses.rs:38:13:\nWITNESS_H5_OPTIMISTIC_ACK_CWND_INFLATION (2/2 clauses violated): LegacyRecovery accepted ACK covering skip_pn=42; GRecovery accepted ACK covering skip_pn=42\nerror: test failed, to rerun pass `--test bug_injection_witnesses`",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H6",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H6_CID_ITER_FFI_UAF",
+        "WITNESS_H6_CID_ITER_FFI_UAF"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H6_CID_ITER_FFI_UAF', 'WITNESS_H6_CID_ITER_FFI_UAF']",
+      "stdout_tail": "dangling UAF on round 0)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'witness_h6_cid_iter_ffi_uaf' (55844) panicked at tests\\bug_injection_witnesses.rs:38:13:\nWITNESS_H6_CID_ITER_FFI_UAF: pointer yielded by quiche_connection_id_iter_next was reclaimed by heap spray (dangling UAF on round 0)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M1",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_M1_ACTIVE_CID_LIMIT_BYPASS",
+        "WITNESS_M1_ACTIVE_CID_LIMIT_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M1_ACTIVE_CID_LIMIT_BYPASS', 'WITNESS_M1_ACTIVE_CID_LIMIT_BYPASS']",
+      "stdout_tail": "\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'witness_m1_active_cid_limit_bypass' (62236) panicked at tests\\bug_injection_witnesses.rs:38:13:\nWITNESS_M1_ACTIVE_CID_LIMIT_BYPASS (2/2 clauses violated): clause1(new_scid retire=false) got Ok(2); clause2(insert capacity=3 retire=true) got Ok(3)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M2",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_M2_H3_HEADERS_EARLY_LIMIT_BYPASS",
+        "WITNESS_M2_H3_HEADERS_EARLY_LIMIT_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M2_H3_HEADERS_EARLY_LIMIT_BYPASS', 'WITNESS_M2_H3_HEADERS_EARLY_LIMIT_BYPASS']",
+      "stdout_tail": "HEADERS header, got Err(Done)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'witness_m2_h3_headers_early_limit_bypass' (60744) panicked at tests\\bug_injection_witnesses.rs:38:13:\nWITNESS_M2_H3_HEADERS_EARLY_LIMIT_BYPASS: expected early Err(ExcessiveLoad) on 100KB HEADERS header, got Err(Done)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`",
+      "stderr_tail": ""
+    }
+  ],
+  "generated_utc": "2026-12-25T18:18:58Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

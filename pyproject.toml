@@ -1,0 +1,22 @@
+[project]
+name = "quiche-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 & Rust+C-FFI real-code formal verification suite for cloudflare/quiche@0.30.2"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

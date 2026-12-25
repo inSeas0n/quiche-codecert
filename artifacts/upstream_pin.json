@@ -1,0 +1,116 @@
+{
+  "schema_version": "quiche-upstream-pin-v1",
+  "upstream_repo": "https://github.com/cloudflare/quiche",
+  "tag": "0.30.2",
+  "version": "0.30.2",
+  "commit": "39247d722b59b470723cc4dad51ed2bad9f63d46",
+  "license": "BSD-2-Clause",
+  "checkout_path": "third_party/quiche",
+  "lf_canonical": true,
+  "file_sha256": {
+    "Cargo.toml": "efb619a43d8e2e0b071e4f343241a0c28e27ffc61add27da8c931380b223f79b",
+    "quiche/Cargo.toml": "efc05d4616d4dfb4c582a807ccc4ed56294fa480bcc513b6c48418543367d14d",
+    "quiche/include/quiche.h": "f79a68f6f557875b7a501dcf22554b2fdedd2c630c8cbec282575e7a3114a09f",
+    "quiche/src/lib.rs": "f5a9fee27cba4b345ed34a6c1eedf6712280fec14a2981119657a06eb0cd30eb",
+    "quiche/src/cid.rs": "f89a080f93c100941dc3ab37f9e9868eea3864abe7bff81cc7736fa2b7b17abb",
+    "quiche/src/path.rs": "bc1c49109be5b1d407dd079bf41a589316d40807a2b1c375d11a08188b025ddc",
+    "quiche/src/packet.rs": "f1a3272710f294a730dd090c943a199fab48db0d65ef906abbea2479009e6eec",
+    "quiche/src/ffi.rs": "3e552b59173728afeb47ae9e98dc6d866b2cab09c697b2a7970eb1f50b895eb4",
+    "quiche/src/h3/mod.rs": "5674a50aa2757f23ee08300680cbb18ba605f6c95d60b064f1a63d3e69202658",
+    "quiche/src/h3/stream.rs": "ec992ebe411261b2eb51717fc8e0a92bee928328ff830b5d7be40b86faa9b19e",
+    "quiche/src/h3/qpack/decoder.rs": "1ddff6de734268698984b4e763633766cb34213658d4598e2328fd476159e466",
+    "quiche/src/recovery/congestion/recovery.rs": "8b8252c401f1445c0a0fcef6c5f60567893c0e8e271141dab01118ea254a1bed",
+    "quiche/src/recovery/gcongestion/recovery.rs": "19d8e6e7a257fdd9844a90052785e8092d7ca0d8461f84290b846574ce115de4",
+    "octets/src/lib.rs": "44517a483d3da9f73065ef6c20067f3e74521043dda068b6fbff1b1b69f441cd",
+    "tokio-quiche/Cargo.toml": "d70521f9c94b47ea66d5fdf0b0c177ae381399c23c28d4c007808a28821858ca",
+    "tokio-quiche/src/http3/driver/mod.rs": "5f6a35b9847e9458fd7d7d22249fdd923bf6e1e097f6d8fbd73060f53ded678b",
+    "tokio-quiche/src/http3/driver/datagram.rs": "e0bca1b251625fabd83ee7c26a0d945a3f093a092f5bbfa6f856ed554718922e"
+  },
+  "files": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "efb619a43d8e2e0b071e4f343241a0c28e27ffc61add27da8c931380b223f79b",
+      "bytes": 3626
+    },
+    {
+      "path": "quiche/Cargo.toml",
+      "sha256": "efc05d4616d4dfb4c582a807ccc4ed56294fa480bcc513b6c48418543367d14d",
+      "bytes": 4495
+    },
+    {
+      "path": "quiche/include/quiche.h",
+      "sha256": "f79a68f6f557875b7a501dcf22554b2fdedd2c630c8cbec282575e7a3114a09f",
+      "bytes": 53362
+    },
+    {
+      "path": "quiche/src/lib.rs",
+      "sha256": "f5a9fee27cba4b345ed34a6c1eedf6712280fec14a2981119657a06eb0cd30eb",
+      "bytes": 369170
+    },
+    {
+      "path": "quiche/src/cid.rs",
+      "sha256": "f89a080f93c100941dc3ab37f9e9868eea3864abe7bff81cc7736fa2b7b17abb",
+      "bytes": 42454
+    },
+    {
+      "path": "quiche/src/path.rs",
+      "sha256": "bc1c49109be5b1d407dd079bf41a589316d40807a2b1c375d11a08188b025ddc",
+      "bytes": 51062
+    },
+    {
+      "path": "quiche/src/packet.rs",
+      "sha256": "f1a3272710f294a730dd090c943a199fab48db0d65ef906abbea2479009e6eec",
+      "bytes": 87170
+    },
+    {
+      "path": "quiche/src/ffi.rs",
+      "sha256": "3e552b59173728afeb47ae9e98dc6d866b2cab09c697b2a7970eb1f50b895eb4",
+      "bytes": 67323
+    },
+    {
+      "path": "quiche/src/h3/mod.rs",
+      "sha256": "5674a50aa2757f23ee08300680cbb18ba605f6c95d60b064f1a63d3e69202658",
+      "bytes": 300413
+    },
+    {
+      "path": "quiche/src/h3/stream.rs",
+      "sha256": "ec992ebe411261b2eb51717fc8e0a92bee928328ff830b5d7be40b86faa9b19e",
+      "bytes": 84234
+    },
+    {
+      "path": "quiche/src/h3/qpack/decoder.rs",
+      "sha256": "1ddff6de734268698984b4e763633766cb34213658d4598e2328fd476159e466",
+      "bytes": 17646
+    },
+    {
+      "path": "quiche/src/recovery/congestion/recovery.rs",
+      "sha256": "8b8252c401f1445c0a0fcef6c5f60567893c0e8e271141dab01118ea254a1bed",
+      "bytes": 37912
+    },
+    {
+      "path": "quiche/src/recovery/gcongestion/recovery.rs",
+      "sha256": "19d8e6e7a257fdd9844a90052785e8092d7ca0d8461f84290b846574ce115de4",
+      "bytes": 45005
+    },
+    {
+      "path": "octets/src/lib.rs",
+      "sha256": "44517a483d3da9f73065ef6c20067f3e74521043dda068b6fbff1b1b69f441cd",
+      "bytes": 27114
+    },
+    {
+      "path": "tokio-quiche/Cargo.toml",
+      "sha256": "d70521f9c94b47ea66d5fdf0b0c177ae381399c23c28d4c007808a28821858ca",
+      "bytes": 5142
+    },
+    {
+      "path": "tokio-quiche/src/http3/driver/mod.rs",
+      "sha256": "5f6a35b9847e9458fd7d7d22249fdd923bf6e1e097f6d8fbd73060f53ded678b",
+      "bytes": 68685
+    },
+    {
+      "path": "tokio-quiche/src/http3/driver/datagram.rs",
+      "sha256": "e0bca1b251625fabd83ee7c26a0d945a3f093a092f5bbfa6f856ed554718922e",
+      "bytes": 22490
+    }
+  ]
+}
