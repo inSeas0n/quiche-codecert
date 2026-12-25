@@ -41,11 +41,11 @@ def main() -> int:
         return 0
 
     if not src_dir.exists():
+        git_ssl = ["-c", "http.sslBackend=openssl"] if os.name == "nt" else []
         subprocess.run(
             [
                 "git",
-                "-c",
-                "http.sslBackend=openssl",
+                *git_ssl,
                 "clone",
                 "--depth",
                 "1",
